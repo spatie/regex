@@ -13,16 +13,25 @@ class RegexFailed extends Exception
         return new static("Error matching pattern `{$pattern}` with subject `{$subject}`. {$message}");
     }
 
-    public static function replace(string $pattern, string $subject, string $message): static
+    public static function replace(string | array $pattern, string | array $subject, string $message): static
     {
-        $subject = static::trimString($subject);
+        $pattern = static::stringify($pattern);
+        $subject = static::trimString(static::stringify($subject));
 
         return new static("Error replacing pattern `{$pattern}` in subject `{$subject}`. {$message}");
     }
 
-    public static function groupDoesntExist(string $pattern, string $subject, $group): static
+    public static function groupDoesntExist(string | array $pattern, string | array $subject, $group): static
     {
+        $pattern = static::stringify($pattern);
+        $subject = static::stringify($subject);
+
         return new static("Pattern `{$pattern}` with subject `{$subject}` didn't capture a group named {$group}");
+    }
+
+    protected static function stringify(string | array $value): string
+    {
+        return is_array($value) ? implode(', ', $value) : $value;
     }
 
     protected static function trimString(string $string): string

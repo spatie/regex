@@ -8,8 +8,8 @@ use Spatie\Regex\Exceptions\RegexFailed;
 class MatchResult extends RegexResult
 {
     public function __construct(
-        protected string $pattern,
-        protected string $subject,
+        protected string | array $pattern,
+        protected string | array $subject,
         protected bool $hasMatch,
         protected array $matches,
     ) {
