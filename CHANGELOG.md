@@ -2,6 +2,26 @@
 
 All Notable changes to `regex` will be documented in this file
 
+## 3.2.0 - 2026-12-17
+
+- Support arrays of patterns and subjects when replacing with a callback by @codemaster844 in https://github.com/spatie/regex/pull/75.
+- Preserve array keys, apply patterns in order, and count replacements across patterns and subjects. The limit applies per pattern and subject.
+- Existing method signatures remain unchanged. Error reporting for invalid patterns with array inputs remains unchanged.
+
+**Full Changelog**: https://github.com/spatie/regex/compare/3.1.1...3.2.0
+
+## 3.1.1 - 2021-11-30
+
+## What's Changed
+
+- Use nicer error messages by @Seldaek in https://github.com/spatie/regex/pull/64
+
+## New Contributors
+
+- @Seldaek made their first contribution in https://github.com/spatie/regex/pull/64
+
+**Full Changelog**: https://github.com/spatie/regex/compare/3.1.0...3.1.1
+
 ## 3.1.0 - 2021-11-18
 
 - Add support for PHP 8.1
