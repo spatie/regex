@@ -2,6 +2,19 @@
 
 All Notable changes to `regex` will be documented in this file
 
+## 3.2.0 - 2026-12-17
+
+### What's changed
+
+- Support arrays of patterns and subjects in `Regex::replace()` with a replacement callback by @codemaster844 in [#75](https://github.com/spatie/regex/pull/75).
+- Preserve subject array keys, apply patterns in order, and accumulate replacement counts. The replacement limit applies per pattern and subject, matching `preg_replace_callback()`.
+
+Existing method signatures remain unchanged. The existing error-reporting limitation for invalid patterns with array inputs is unchanged.
+
+This release is based on 3.1.1 and contains #75, changelog updates, and the current PHP CI matrix. It excludes the unrelated unreleased runtime refactor on `main`.
+
+**Full changelog:** https://github.com/spatie/regex/compare/3.1.1...3.2.0
+
 ## 3.1.1 - 2021-11-30
 
 ## What's Changed
