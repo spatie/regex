@@ -57,15 +57,45 @@ class ReplaceResult extends RegexResult
         string | array $subject,
         int $limit
     ): array {
-        $replacement = function (array $matches) use ($pattern, $subject, $replacement) {
-            return $replacement(new MatchResult($pattern, $subject, true, $matches));
-        };
-
         $count = 0;
 
-        $result = preg_replace_callback($pattern, $replacement, $subject, $limit, $count);
+        // A MatchResult holds a single pattern and subject, so arrays are replaced one by one: each
+        // subject in turn, and each pattern in order, the way preg_replace_callback() applies them.
+        if (is_array($subject)) {
+            $result = [];
 
-        return [$result, $count];
+            foreach ($subject as $key => $singleSubject) {
+                [$result[$key], $subjectCount] = static::doReplacementWithCallable($pattern, $replacement, (string) $singleSubject, $limit);
+
+                if ($result[$key] === null) {
+                    return [null, $count];
+                }
+
+                $count += $subjectCount;
+            }
+
+            return [$result, $count];
+        }
+
+        foreach ((array) $pattern as $singlePattern) {
+            $patternCount = 0;
+
+            $subject = preg_replace_callback(
+                $singlePattern,
+                fn (array $matches) => $replacement(new MatchResult($singlePattern, $subject, true, $matches)),
+                $subject,
+                $limit,
+                $patternCount,
+            );
+
+            if ($subject === null) {
+                return [null, $count];
+            }
+
+            $count += $patternCount;
+        }
+
+        return [$subject, $count];
     }
 
     public function result(): string | array
