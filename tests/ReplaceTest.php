@@ -32,6 +32,36 @@ class ReplaceTest extends TestCase
     }
 
     /** @test */
+    public function it_can_replace_an_array_of_patterns_with_a_callback()
+    {
+        $result = Regex::replace(['/a/', '/b/'], function (MatchResult $match) {
+            return strtoupper($match->result());
+        }, 'aabbc');
+
+        $this->assertEquals('AABBc', $result->result());
+        $this->assertEquals(4, $result->count());
+    }
+
+    /** @test */
+    public function it_applies_an_array_of_patterns_with_a_callback_in_order()
+    {
+        $this->assertEquals('cc', Regex::replace(['/a/', '/b/'], function (MatchResult $match) {
+            return $match->result() === 'a' ? 'b' : 'c';
+        }, 'ab')->result());
+    }
+
+    /** @test */
+    public function it_can_replace_an_array_of_subjects_with_a_callback()
+    {
+        $result = Regex::replace('/a/', function (MatchResult $match) {
+            return 'x';
+        }, ['first' => 'abc', 'second' => 'bca', 'third' => 'b'], 1);
+
+        $this->assertEquals(['first' => 'xbc', 'second' => 'bcx', 'third' => 'b'], $result->result());
+        $this->assertEquals(2, $result->count());
+    }
+
+    /** @test */
     public function it_can_use_an_existing_function_name_as_replacement_string()
     {
         $this->assertEquals('_b_b', Regex::replace('/a/', '_', 'abab')->result());
