@@ -86,6 +86,7 @@ class ReplaceResult extends RegexResult
                 $subject,
                 $limit,
                 $patternCount,
+                PREG_UNMATCHED_AS_NULL,
             );
 
             if ($subject === null) {

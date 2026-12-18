@@ -80,6 +80,33 @@ class ReplaceTest extends TestCase
     }
 
     /** @test */
+    public function it_passes_unmatched_subpatterns_as_null_to_a_callable()
+    {
+        $groups = [];
+
+        Regex::replace('/(?<A>a)|(?<B>b)|(?<C>c)/', function (MatchResult $result) use (&$groups) {
+            $groups[] = $result->groups();
+
+            return '';
+        }, 'b');
+
+        $this->assertCount(1, $groups);
+        $this->assertNull($groups[0]['A']);
+        $this->assertNull($groups[0][1]);
+        $this->assertSame('b', $groups[0]['B']);
+    }
+
+    /** @test */
+    public function it_uses_the_default_for_an_unmatched_group_in_a_callable()
+    {
+        $this->assertSame('none', Regex::match('/a(b)?(c)/', 'ac')->groupOr(1, 'none'));
+
+        $this->assertSame('none', Regex::replace('/a(b)?(c)/', function (MatchResult $result) {
+            return $result->groupOr(1, 'none');
+        }, 'ac')->result());
+    }
+
+    /** @test */
     public function it_can_limit_the_amount_of_replacements()
     {
         $this->assertEquals('babb', Regex::replace('/a/', 'b', 'aabb', 1)->result());
