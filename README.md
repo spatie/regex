@@ -77,7 +77,7 @@ Regex::match('/abc/', 'abc')->hasMatch(); // true
 Regex::match('/def/', 'abc')->hasMatch(); // false
 ```
 
-#### `MatchResult::result(): string`
+#### `MatchResult::result(): ?string`
 
 Return the full match that was made. Returns `null` if no match was made.
 
@@ -86,12 +86,14 @@ Regex::match('/abc/', 'abc')->result(); // 'abc'
 Regex::match('/def/', 'abc')->result(); // null
 ```
 
-#### `MatchResult::group(int $id): string`
+#### `MatchResult::group(int|string $group): string`
 
-Return the contents of a captured group (with a 1-based index). Throws a `RegexFailed` exception if the group doesn't exist.
+Retrieve a capture by its number (starting at 1) or name. `group()` throws `RegexFailed` if the group does not exist or an optional group did not match. Use `groupOr()` to supply a default in either case.
 
 ```php
 Regex::match('/a(b)c/', 'abc')->group(1); // 'b'
+Regex::match('/a(?<letter>b)c/', 'abc')->group('letter'); // 'b'
+Regex::match('/a(?<letter>b)?c/', 'ac')->groupOr('letter', 'default'); // 'default'
 Regex::match('/a(b)c/', 'abc')->group(2); // `RegexFailed` exception
 ```
 
