@@ -88,7 +88,9 @@ Regex::match('/def/', 'abc')->result(); // null
 
 #### `MatchResult::group(int|string $group): string`
 
-Retrieve a capture by its number (starting at 1) or name. `group()` throws `RegexFailed` if the group does not exist or an optional group did not match. Use `groupOr()` to supply a default in either case.
+Retrieve a capture by its number (starting at 1) or name. For results from `match()` and `matchAll()`, `group()` throws `RegexFailed` if the group does not exist or an optional group did not match. Use `groupOr()` to supply a default in either case.
+
+In a `replace()` callback, an unmatched optional group followed by a matched group is an empty string. In that case, `groupOr()` returns `''` instead of the default.
 
 ```php
 Regex::match('/a(b)c/', 'abc')->group(1); // 'b'
